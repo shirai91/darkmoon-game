@@ -8,13 +8,16 @@ Darkmoon is a turn-based roguelike autobattler in a dark, Lovecraftian world. So
 
 - **Four clans, 40 monsters.** The Exiled, the Holy Knights, the Beasts and the Fairies each fight in their own way.
 - **You choose, they fight.** Pick your way over the map, set the order of your line, and spend your gold on abilities, power-ups and equipment. The battles play by themselves.
+- **Somebody helps your enemies.** Before every battle time stops, and a visitor gives one of them an ancient card. Win, and the card is yours to play: there are 22.
 - **Death is final.** A monster that falls is gone for the rest of the run.
-- **Bosses on levels 3, 6 and 9**, and the Elder at the end of the road.
+- **Bosses on levels 3, 6 and 9**, and the Elder at the end of the road. Or so everybody says.
 - **Four nights to survive**, from the Waxing Moon to the Mad Moon.
 
 A run takes about 20 to 30 minutes.
 
 ![The map](https://shirai91.github.io/darkmoon-game/pictures/map.jpg)
+
+![A visitor gives an enemy an ancient card](https://shirai91.github.io/darkmoon-game/pictures/visitor.jpg)
 
 ## Play
 
