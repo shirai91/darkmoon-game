@@ -12,12 +12,15 @@ Darkmoon is a turn-based roguelike autobattler in a dark, Lovecraftian world. So
 - **Death is final.** A monster that falls is gone for the rest of the run.
 - **Bosses on levels 3, 6 and 9**, and the Elder at the end of the road. Or so everybody says.
 - **Four nights to survive**, from the Waxing Moon to the Mad Moon.
+- **A codex** with everything in the game, and a line of lore for almost all of it.
 
 A run takes about 20 to 30 minutes.
 
 ![The map](https://shirai91.github.io/darkmoon-game/pictures/map.jpg)
 
 ![A visitor gives an enemy an ancient card](https://shirai91.github.io/darkmoon-game/pictures/visitor.jpg)
+
+![The codex](https://shirai91.github.io/darkmoon-game/pictures/codex.jpg)
 
 ## Play
 
