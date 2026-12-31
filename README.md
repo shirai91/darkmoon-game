@@ -2,7 +2,7 @@
 
 *The moon is not a moon. It is a lid.*
 
-![A battle in a graveyard](https://shirai91.github.io/darkmoon-game/pictures/battle.jpg)
+![A battle in a graveyard: a chain, a cleaver and a church bell](pictures/battle.gif)
 
 Darkmoon is a turn-based roguelike autobattler in a dark, Lovecraftian world. Something underneath the moon is waking up. You lead a small company of doomed monsters towards it, through ten battles.
 
@@ -16,9 +16,29 @@ Darkmoon is a turn-based roguelike autobattler in a dark, Lovecraftian world. So
 
 A run takes about 20 to 30 minutes.
 
-![The map](https://shirai91.github.io/darkmoon-game/pictures/map.jpg)
+## How a night goes
 
-![A visitor gives an enemy an ancient card](https://shirai91.github.io/darkmoon-game/pictures/visitor.jpg)
+**Choose your way.** Every stop on the map shows what waits there and what it pays.
+
+![A white wolf hops over the map to the next battle](pictures/map.gif)
+
+**Time stops.** A visitor gives one of your enemies an ancient card.
+
+![The visitor hands an enemy an ancient card](pictures/visitor.gif)
+
+**Answer with a card of your own.** It turns one of your monsters into something older.
+
+![The Sun is played on a monster before the battle](pictures/card.gif)
+
+**Then they fight,** and you watch. Bosses do not play fair.
+
+![The Flesh Cathedral bites a squire](pictures/boss.gif)
+
+**Take the spoils.** Keep the card, choose one of three rewards, decide who gets it, and go on.
+
+![A won card, a choice of three power-ups, and back to the map](pictures/reward.gif)
+
+**Look it all up** in the codex.
 
 ![The codex](https://shirai91.github.io/darkmoon-game/pictures/codex.jpg)
 
