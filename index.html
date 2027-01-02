@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Darkmoon</title>
+		<link rel="manifest" href="index.manifest.json">
+		<meta name="theme-color" content="#0b0a10">
+		<meta name="mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black">
+		<script>
+// Runs in the page before the game starts. Only in the installed app: there the files of the game are kept, so that it
+// starts without loading 350 MB again, and without a network. In a browser tab nothing is stored.
+window.Keep = (function () {
+	const can = 'serviceWorker' in navigator && 'caches' in window;
+	const app = navigator.standalone === true || ['fullscreen', 'standalone', 'minimal-ui'].some((m) => matchMedia(`(display-mode: ${m})`).matches);
+	const start = () => navigator.serviceWorker.register('index.sw.js?v=1798849834', { updateViaCache: 'none' });
+	// installed just now: the app finds the worker ready at its first start
+	window.addEventListener('appinstalled', () => can && start().catch(console.error));
+	let ready = Promise.resolve();
+	if (can && app) {
+		const held = new Promise((done) => {
+			if (navigator.serviceWorker.controller) {
+				done();
+			}
+			navigator.serviceWorker.addEventListener('controllerchange', done, { once: true });
+		});
+		// the game never waits long for it
+		ready = Promise.race([start().then(() => held), new Promise((done) => setTimeout(done, 3000))]).catch(console.error);
+		if (navigator.storage && navigator.storage.persist) {
+			navigator.storage.persist().catch(() => {});  // the browser should not clear the saved run
+		}
+	}
+	return {
+		ready,
+		// the game runs: from now on this version is the one to start without a network, and older files can go
+		started() {
+			if (can && app && navigator.serviceWorker.controller) {
+				navigator.serviceWorker.controller.postMessage({ started: '1798849834' });
+			}
+		},
+	};
+}());
+		</script>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #0b0a10;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png?v=1798849834" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png?v=1798849834"/>
+<style>body{background:#0b0a10}</style>
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png?v=1798849834" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script>
+(function () {
+	const PIECES = {"index.pck": [6, 246030664], "late.pck": [3, 93403864]};
+	const plain = window.fetch.bind(window);
+	window.fetch = function (what, init) {
+		const url = new URL(what instanceof Request ? what.url : what, document.baseURI);
+		const name = url.pathname.split('/').pop();
+		if (!Object.hasOwn(PIECES, name)) {
+			return plain(what, init);
+		}
+		const [count, size] = PIECES[name];
+		const get = async (i) => {
+			const r = await plain(url.origin + url.pathname + '.' + i + url.search);
+			if (!r.ok) {
+				throw new Error('Could not load ' + name + ', piece ' + (i + 1) + ' of ' + count);
+			}
+			return r.body.getReader();
+		};
+		return get(0).then((first) => {
+			let reader = first;
+			let i = 0;
+			const body = new ReadableStream({
+				async pull(to) {
+					for (;;) {
+						const { done, value } = await reader.read();
+						if (!done) {
+							to.enqueue(value);
+							return;
+						}
+						i += 1;
+						if (i === count) {
+							to.close();
+							return;
+						}
+						reader = await get(i);
+					}
+				},
+				cancel() {
+					return reader.cancel();
+				},
+			});
+			return new Response(body, { status: 200, headers: { 'Content-Length': String(size), 'Content-Type': 'application/octet-stream' } });
+		});
+	};
+}());
+</script>
+		<script src="index.js?v=1798849834"></script>
+		<script>
+window.LATE = "late.pck?v=1798849834";
+const GODOT_CONFIG = {"mainPack":"index.pck?v=1798849834","args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck?v=1798849834":246030664,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		Keep.ready.then(() => engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		})).then(() => {
+			Keep.started();
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
