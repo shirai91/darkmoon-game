@@ -8,7 +8,8 @@ Darkmoon is a turn-based roguelike autobattler in a dark, Lovecraftian world. So
 
 - **Four clans, 40 monsters.** The Exiled, the Holy Knights, the Beasts and the Fairies each fight in their own way.
 - **You choose, they fight.** Pick your way over the map, set the order of your line, and spend your gold on abilities, power-ups and equipment. The battles play by themselves.
-- **Somebody helps your enemies.** Before every battle time stops, and a visitor gives one of them an ancient card. Win, and the card is yours to play: there are 22.
+- **Somebody helps your enemies.** Once on every level time stops, and a visitor gives one of them an ancient card. Win, and the card is yours to play: there are 22.
+- **The Mist.** One battle of every level lies in the Other Night, behind a mirror that breaks. Its enemies are Shadowed: stronger, faster, and they pay better.
 - **Death is final.** A monster that falls is gone for the rest of the run.
 - **Bosses on levels 3, 6 and 9**, and the Elder at the end of the road. Or so everybody says.
 - **Four nights to survive**, from the Waxing Moon to the Mad Moon.
@@ -22,7 +23,7 @@ A run takes about 20 to 30 minutes.
 
 ![A white wolf hops over the map to the next battle](pictures/map.gif)
 
-**Time stops.** A visitor gives one of your enemies an ancient card.
+**Time stops,** once on every level. A visitor gives one of your enemies an ancient card.
 
 ![The visitor hands an enemy an ancient card](pictures/visitor.gif)
 
@@ -30,7 +31,11 @@ A run takes about 20 to 30 minutes.
 
 ![The Sun is played on a monster before the battle](pictures/card.gif)
 
-**Then they fight,** and you watch. Bosses do not play fair.
+**Or go into the Mist.** The enemies there are Shadowed, and their bosses leave shards of a mirror.
+
+![A mirror of shards between the lines, before a battle in the Mist](https://shirai91.github.io/darkmoon-game/pictures/mist.jpg)
+
+**Then they fight,** and you watch. Every ability has an effect of its own. Bosses do not play fair.
 
 ![The Flesh Cathedral bites a squire](pictures/boss.gif)
 
@@ -44,7 +49,8 @@ A run takes about 20 to 30 minutes.
 
 ## Play
 
-- **In the browser:** [shirai91.github.io/darkmoon-game](https://shirai91.github.io/darkmoon-game/) (about 350 MB to load, best over Wi-Fi)
+- **In the browser:** [shirai91.github.io/darkmoon-game](https://shirai91.github.io/darkmoon-game/) (about 370 MB to load, best over Wi-Fi)
+- **As an app from the browser:** open the page above and choose "Install app" or "Add to Home screen" in the menu of the browser (on iPhone and iPad: Share, then "Add to Home Screen"). The app loads the game once and then also starts offline.
 - **On Android:** get the `.apk` from the [latest release](https://github.com/shirai91/darkmoon-game/releases/latest) and open it on your phone or tablet. Android asks you to allow installing apps from this source.
 
 Darkmoon is in early access and still changing. Found a bug? Tell us in the [issues](https://github.com/shirai91/darkmoon-game/issues), with the version shown in the main menu.
