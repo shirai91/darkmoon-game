@@ -33,7 +33,7 @@ A run takes about 20 to 30 minutes.
 
 **Or go into the Mist.** The enemies there are Shadowed, and their bosses leave shards of a mirror.
 
-![A mirror of shards between the lines, before a battle in the Mist](https://shirai91.github.io/darkmoon-game/pictures/mist.jpg)
+![The front monster breaks the mirror of shards and the Mist floods the battle](pictures/mist.gif)
 
 **Then they fight,** and you watch. Every ability has an effect of its own. Bosses do not play fair.
 
